@@ -1,5 +1,5 @@
 # qlearningAgents.py
-# ------------------
+# ------------------ 
 # Licensing Information:  You are free to use or extend these projects for
 # educational purposes provided that (1) you do not distribute or publish
 # solutions, (2) you retain this notice, and (3) you provide clear
@@ -182,14 +182,18 @@ class ApproximateQAgent(PacmanQAgent):
           where * is the dotProduct operator
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return (self.weights * self.featExtractor.getFeatures(state, action))
 
     def update(self, state, action, nextState, reward: float):
         """
            Should update your weights based on transition
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        features = self.featExtractor.getFeatures(state, action)
+        diff = (reward + self.discount*self.computeValueFromQValues(nextState)) - self.getQValue(state,action) 
+        for feature in features:
+            self.weights[feature] += self.alpha * diff * features[feature]
+        
 
     def final(self, state):
         """Called at the end of each game."""
